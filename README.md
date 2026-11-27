@@ -15,9 +15,11 @@
 - **Drafts an incident ticket.** A ticket is drafted from a fixed template and ends with "Generated automatically by LogSense AI — verify before taking action." A person reviews it; the app never acts on a system by itself.
 - **Answers questions in a chat panel.** You can ask what has happened and what is happening in the app.
 
-## How it works
+## Architecture diagram
 
 ![Architecture diagram: HDFS logs are prepared and used to train the detector and build the pgvector evidence library in PostgreSQL; when an engineer opens a case, the app checks the stored flag, finds similar past cases, and Gemini/Groq explains the result and drafts a ticket for review.](docs/architecture.png)
+
+## How it works
 
 **Set up once**
 1. **Prepare the data.** The Loghub HDFS_v1 dataset (575,061 log blocks) is loaded into PostgreSQL. For each block, the app counts how often each of the 29 standard HDFS event templates appears.
