@@ -17,6 +17,8 @@
 
 ## How it works
 
+![Architecture diagram: HDFS logs are prepared and used to train the detector and build the pgvector evidence library in PostgreSQL; when an engineer opens a case, the app checks the stored flag, finds similar past cases, and Gemini/Groq explains the result and drafts a ticket for review.](docs/architecture.png)
+
 **Set up once**
 1. **Prepare the data.** The Loghub HDFS_v1 dataset (575,061 log blocks) is loaded into PostgreSQL. For each block, the app counts how often each of the 29 standard HDFS event templates appears.
 2. **Train the detector.** A scikit-learn logistic regression model scores every block, and each block's flag and score are stored in PostgreSQL (hosted on Neon).
