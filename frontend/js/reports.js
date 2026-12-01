@@ -1,4 +1,4 @@
-let currentDays = 30;
+let currentDays = 90;
 
 function shortDate(iso) {
   const d = new Date(iso);
